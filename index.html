@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#092b55"><title>Hassan Trader</title>
+<style>
+:root{--navy:#092b55;--blue:#0866c6;--pale:#eef5ff;--ink:#101c2d;--muted:#68778b;--line:#dbe6f3}
+*{box-sizing:border-box}body{margin:0;background:#edf2f8;color:var(--ink);font-family:Arial, sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;background:#fff;padding-bottom:78px;box-shadow:0 0 25px #102b4b18}
+header{background:linear-gradient(135deg,#071d3a,#0d4e9c);color:#fff;padding:16px 18px 20px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:58px;height:48px;border:3px solid #1675d2;border-left-color:#a8afb8;border-radius:50%;display:grid;place-items:center;transform:skew(-12deg);background:#fff;box-shadow:inset 0 -3px 0 #d9e1e9}.mark span{font-size:25px;font-weight:900;letter-spacing:-3px;transform:skew(12deg);color:#061b35}.mark b{color:#0866c6}.brandname{font-weight:900;letter-spacing:2px;font-size:23px;line-height:1}.brandname span{color:#61aaff}.tag{font-size:9px;letter-spacing:.5px;margin-top:5px;color:#e0edff}.hero{padding:23px 2px 6px}.hero h1{font-size:25px;margin:0 0 8px}.hero p{margin:0;color:#d9eaff;font-size:13px;line-height:1.5}
+.search{margin-top:17px;background:white;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:8px}.search input{border:0;outline:0;padding:13px 0;width:100%;font-size:14px}
+main{padding:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}.sectionhead h2{font-size:18px;margin:0;color:var(--navy)}.small{font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:7px;overflow:auto;padding-bottom:12px}.chip{border:1px solid var(--line);background:white;color:#31516f;border-radius:20px;padding:8px 13px;font-size:12px;white-space:nowrap}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff;min-width:0}.machine{height:92px;border-radius:11px;background:linear-gradient(145deg,#f4f8ff,#e4edf9);display:grid;place-items:center;margin-bottom:10px}.machine svg{width:84px;height:76px}.product h3{font-size:13px;margin:0 0 5px}.product p{font-size:11px;color:var(--muted);margin:0 0 10px;min-height:25px}.btn{border:0;border-radius:10px;padding:10px 12px;background:var(--blue);color:white;font-weight:700;font-size:12px;width:100%}.btn.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}.service{margin-top:20px;background:var(--navy);color:white;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}.service .ico{font-size:28px}.service h3{font-size:15px;margin:0 0 5px}.service p{font-size:11px;color:#d7e8ff;margin:0;line-height:1.4}.service button{width:auto;white-space:nowrap;background:#fff;color:var(--navy)}
+.contact{margin-top:18px;border:1px solid var(--line);border-radius:15px;padding:14px}.contact h3{margin:0 0 10px;color:var(--navy);font-size:15px}.contact div{font-size:12px;line-height:1.8;color:#34465c;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;background:#082b55;color:#dceaff;justify-content:space-around;padding:10px 5px max(10px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #001b3c20}
+nav button{border:0;background:none;color:inherit;font-size:10px;display:grid;gap:4px;justify-items:center}nav button.active{color:#62adff}nav strong{font-size:19px}
+.screen{display:none}.screen.active{display:block}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font-size:14px;background:white}.label{font-size:12px;font-weight:700;color:#314b68}.formtitle{font-size:20px;color:var(--navy);margin:4px 0 14px}.notice{padding:12px;border-radius:12px;background:var(--pale);font-size:12px;color:#24486d;line-height:1.5;margin:10px 0}.adminrow{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px;font-size:12px}
+footer{text-align:center;color:#7b8ca1;font-size:10px;padding:18px}
+</style></head>
+<body><div class="app">
+<header>
+ <div class="brand"><div class="mark"><span>H<b>T</b></span></div><div><div class="brandname">HASSAN <span>TRADER</span></div><div class="tag">PHOTOCOPIER SALES, SERVICE &amp; PARTS SPECIALIST</div></div></div>
+ <div class="hero"><h1 id="welcome">Quality You Can Trust.</h1><p id="slogan">Service You Can Rely On.</p></div>
+ <div class="search">⌕ <input id="search" placeholder="Search machines and toner..." oninput="renderProducts()"></div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="sectionhead"><h2 id="productsTitle">Our Products</h2><span class="small">View catalogue</span></div>
+ <div class="chips" id="chips"></div><div class="grid" id="productGrid"></div>
+ <div class="service"><div class="ico">🛠</div><div style="flex:1"><h3 id="serviceTitle">Need Repair Service?</h3><p>Expert photocopier &amp; printer repairing</p></div><button class="btn" onclick="show('service')">Book Now →</button></div>
+ <div class="contact"><h3>Contact Hassan Trader</h3><div>☎ 0346-0710933</div><div>✉ hassantrader.service@gmail.com</div><div>⌖ Kothalia Mansion, 2 McLeod Rd, Patiala Ground, Lahore, Pakistan</div><div style="margin-top:10px"><button class="btn" onclick="whatsapp('Hello Hassan Trader, I would like to enquire about your products.')">WhatsApp Us</button></div></div>
+</section>
+<section id="products" class="screen"><h2 class="formtitle">Product Catalogue</h2><div class="chips" id="chips2"></div><div class="grid" id="productGrid2"></div></section>
+<section id="service" class="screen"><h2 class="formtitle">Book Repair Service</h2><div class="notice">Fill in your details. Your request will open in WhatsApp for sending to Hassan Trader.</div>
+<label class="label">Your name</label><input class="field" id="custName" placeholder="Enter your name">
+<label class="label">Phone number</label><input class="field" id="custPhone" placeholder="03XXXXXXXXX" inputmode="tel">
+<label class="label">Machine brand / model</label><input class="field" id="machine" placeholder="e.g. Ricoh MP 501">
+<label class="label">Problem details</label><textarea class="field" id="problem" rows="4" placeholder="Describe the issue"></textarea>
+<button class="btn" onclick="sendService()">Send Booking on WhatsApp</button></section>
+<section id="orders" class="screen"><h2 class="formtitle">Orders &amp; Enquiries</h2><div class="notice">No customer account is needed. Send product enquiries and orders directly to Hassan Trader on WhatsApp.</div><button class="btn" onclick="whatsapp('Hello Hassan Trader, I want to place an order. Please guide me.')">Start an Order on WhatsApp</button></section>
+<section id="support" class="screen"><h2 class="formtitle">Contact &amp; Support</h2><div class="contact"><h3>Hassan Trader</h3><div>☎ 0346-0710933</div><div>✉ hassantrader.service@gmail.com</div><div>⌖ Kothalia Mansion, 2 McLeod Rd, Patiala Ground, Lahore, Pakistan</div><div style="margin-top:12px"><button class="btn" onclick="whatsapp('Hello Hassan Trader, I need support.')">Chat on WhatsApp</button></div></div></section>
+<section id="admin" class="screen"><h2 class="formtitle">Owner Product Manager</h2><div class="notice">Demo admin panel: changes are saved only on this device/browser. For a shared live catalogue, connect a secure online database before publishing.</div><label class="label">Admin PIN</label><input class="field" id="pin" type="password" placeholder="Default demo PIN: 1234"><button class="btn" onclick="unlockAdmin()">Unlock</button><div id="adminPanel" style="display:none"><label class="label">Product name</label><input class="field" id="newName" placeholder="Product / model name"><label class="label">Price (optional)</label><input class="field" id="newPrice" placeholder="e.g. Rs. 95,000"><label class="label">Category</label><select class="field" id="newCat"><option>Xerox Photocopier</option><option>Ricoh Photocopier</option><option>Ricoh Printer</option><option>Konica Minolta Photocopier</option><option>Toner & Developer</option></select><button class="btn" onclick="addProduct()">Add Product</button><div id="adminList"></div></div></section>
+<footer>HASSAN TRADER · Quality You Can Trust, Service You Can Rely On.</footer>
+</main>
+<nav><button class="active" onclick="show('home',this)"><strong>⌂</strong>Home</button><button onclick="show('products',this)"><strong>▦</strong>Products</button><button onclick="show('orders',this)"><strong>🛒</strong>Orders</button><button onclick="show('support',this)"><strong>☏</strong>Support</button></nav>
+</div>
+<script>
+const WA='923460710933';
+const defaults=[
+{name:'Xerox Photocopier',category:'Xerox Photocopier',desc:'Photocopier machines and models',price:''},
+{name:'Ricoh Photocopier',category:'Ricoh Photocopier',desc:'Digital photocopier machines',price:''},
+{name:'Ricoh Printer',category:'Ricoh Printer',desc:'Office and production printers',price:''},
+{name:'Konica Minolta Photocopier',category:'Konica Minolta Photocopier',desc:'Professional photocopier machines',price:''},
+{name:'Toner & Developer',category:'Toner & Developer',desc:'Toner and developer supplies',price:''}
+];
+let products=JSON.parse(localStorage.getItem('ht_products')||'null')||defaults;
+let selected='All';
+function save(){localStorage.setItem('ht_products',JSON.stringify(products))}
+function whatsapp(msg){window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+function show(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');else{let b=[...document.querySelectorAll('nav button')].find(x=>x.textContent.toLowerCase().includes(id));if(b)b.classList.add('active')}window.scrollTo(0,0)}
+function productSVG(){return `<svg viewBox="0 0 100 90" fill="none"><rect x="20" y="25" width="60" height="48" rx="5" fill="#d4dce6" stroke="#66788d" stroke-width="2"/><rect x="27" y="7" width="46" height="26" rx="3" fill="#fff" stroke="#66788d" stroke-width="2"/><rect x="34" y="13" width="32" height="13" rx="1" fill="#dcecff"/><rect x="25" y="37" width="50" height="8" rx="2" fill="#193e68"/><rect x="31" y="51" width="38" height="4" rx="2" fill="#9baabd"/><rect x="29" y="62" width="42" height="7" rx="2" fill="#aab6c5"/><circle cx="70" cy="41" r="2" fill="#56a5ef"/></svg>`}
+function renderChips(){let cats=['All',...new Set(products.map(p=>p.category))];['chips','chips2'].forEach(id=>{document.getElementById(id).innerHTML=cats.map(c=>`<button class="chip ${selected===c?'active':''}" onclick="selected='${c.replace(/'/g,"\\'")}';renderProducts()">${c}</button>`).join('')})}
+function renderProducts(){renderChips();let q=(document.getElementById('search')?.value||'').toLowerCase();let arr=products.filter(p=>(selected==='All'||p.category===selected)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));let cards=arr.map(p=>`<article class="product"><div class="machine">${productSVG()}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="small" style="margin-bottom:9px">${p.price?esc(p.price):'Price on request'}</div><button class="btn" onclick="whatsapp('Hello Hassan Trader, I am interested in '+${JSON.stringify(p.name)}+'. Please share availability and price.')">Enquire on WhatsApp</button></article>`).join('')||'<div class="notice">No products found.</div>';document.getElementById('productGrid').innerHTML=cards;document.getElementById('productGrid2').innerHTML=cards}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sendService(){let n=document.getElementById('custName').value.trim(),p=document.getElementById('custPhone').value.trim(),m=document.getElementById('machine').value.trim(),d=document.getElementById('problem').value.trim();if(!n||!p||!m||!d){alert('Please complete all booking fields.');return}whatsapp('Repair service booking\\nName: '+n+'\\nPhone: '+p+'\\nMachine: '+m+'\\nProblem: '+d)}
+function unlockAdmin(){if(document.getElementById('pin').value!=='1234'){alert('Incorrect demo PIN.');return}document.getElementById('adminPanel').style.display='block';renderAdmin()}
+function addProduct(){let n=document.getElementById('newName').value.trim();if(!n){alert('Enter a product name.');return}products.push({name:n,category:document.getElementById('newCat').value,desc:'Product details available on request',price:document.getElementById('newPrice').value.trim()});save();renderProducts();renderAdmin();document.getElementById('newName').value='';document.getElementById('newPrice').value=''}
+function renderAdmin(){document.getElementById('adminList').innerHTML='<h3>Current products</h3>'+products.map((p,i)=>`<div class="adminrow"><span>${esc(p.name)} · ${esc(p.price||'Price on request')}</span><button class="chip" onclick="removeProduct(${i})">Remove</button></div>`).join('')}
+function removeProduct(i){products.splice(i,1);save();renderProducts();renderAdmin()}
+renderProducts();
+</script></body></html>
